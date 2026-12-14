@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FabPosition
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -92,6 +94,7 @@ private fun SummaryScreen(
                 Icon(Icons.Filled.Add, contentDescription = "Add alarm")
             }
         },
+        floatingActionButtonPosition = FabPosition.Center,
     ) { innerPadding ->
         if (uiState.isEmpty) {
             Box(
@@ -107,6 +110,9 @@ private fun SummaryScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
+                // Room below the last row for the FAB (56dp plus 16dp above and below), so
+                // the last row can scroll up clear of it.
+                contentPadding = PaddingValues(bottom = 88.dp),
             ) {
                 uiState.sections.forEach { section ->
                     item(key = "header-${section.group}") {

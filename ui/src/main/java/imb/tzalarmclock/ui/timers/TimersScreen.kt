@@ -3,6 +3,7 @@ package imb.tzalarmclock.ui.timers
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,6 +22,7 @@ import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FabPosition
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -115,6 +117,7 @@ private fun TimersScreen(
                 Icon(Icons.Filled.Add, contentDescription = "Add timer")
             }
         },
+        floatingActionButtonPosition = FabPosition.Center,
     ) { innerPadding ->
         if (uiState.isEmpty) {
             Box(
@@ -130,6 +133,9 @@ private fun TimersScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
+                // Room below the last row for the FAB (56dp plus 16dp above and below), so
+                // the last row can scroll up clear of it.
+                contentPadding = PaddingValues(bottom = 88.dp),
             ) {
                 items(uiState.timers, key = { it.id }) { timer ->
                     TimerRow(
